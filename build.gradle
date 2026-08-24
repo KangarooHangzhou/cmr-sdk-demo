@@ -1,6 +1,6 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
-    ext.kotlin_version = '1.4.10'
+    ext.kotlin_version = '1.6.10'
     repositories {
         google()
         mavenCentral()
@@ -17,10 +17,26 @@ buildscript {
 
 allprojects {
     repositories {
-        google()
-        mavenCentral()
-        maven { url 'https://jitpack.io' }
-        jcenter() // Warning: this repository is going to shut down soon
+        maven {
+            name 'central'
+            url 'https://maven.aliyun.com/repository/central'
+        }
+        maven {
+            name 'jcenter'
+            url 'https://maven.aliyun.com/repository/public'
+        }
+        maven {
+            name 'public'
+            url 'https://maven.aliyun.com/repository/public'
+        }
+        maven {
+            name 'google'
+            url 'https://maven.aliyun.com/repository/google'
+        }
+        maven {
+            name 'jitpack'
+            url 'https://jitpack.io'
+        }
         flatDir {
             dirs 'libs'
         }
